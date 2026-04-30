@@ -58,7 +58,7 @@ def sync_to_db(master, cfg, job_emit=None):
             supabase.table("settings").insert(settings_data).execute()
 
         # 3. Create New Campaign
-        scheduled_at = (datetime.utcnow() + timedelta(minutes=7)).isoformat() + "Z" # 5-10 mins (picked 7), UTC
+        scheduled_at = (datetime.utcnow() + timedelta(minutes=3)).isoformat() + "Z" # 2-5 mins (picked 3), UTC
         campaign_id = str(uuid.uuid4())
         campaign_data = {
             "id": campaign_id,
@@ -90,7 +90,19 @@ def sync_to_db(master, cfg, job_emit=None):
                 "status": "lead",
                 "custom_note": r.get("linkedinConnect", ""),
                 "custom_message": r.get("linkedinMsg1", ""),
-                "follow_up_count": 0
+                "follow_up_count": 0,
+                "email_1_subject": r.get("email1Subject", ""),
+                "email_1_body": r.get("email1Body", ""),
+                "email_2_subject": r.get("followUp1Subject", ""),
+                "email_2_body": r.get("followUp1Body", ""),
+                "email_3_subject": r.get("followUp2Subject", ""),
+                "email_3_body": r.get("followUp2Body", ""),
+                "email_id": r.get("Email", ""),
+                "phone_no": r.get("Phone", ""),
+                "city": r.get("City", ""),
+                "state": r.get("State", ""),
+                "country": r.get("Country", ""),
+                "timezone": r.get("Timezone", "")
             })
         
         if leads_to_insert:

@@ -36,6 +36,8 @@ def build_master(contacts, outreach):
             "Offering 2":       c.get("offering2",""),
             "Suggested Hook":   c.get("suggestedHook",""),
             "Score Reasoning":  c.get("scoreReasoning",""),
+            "Country":          c.get("country",""),
+            "Timezone":         c.get("timezone",""),
             "email1Subject":    o.get("email1Subject",""),
             "email1Body":       o.get("email1Body",""),
             "followUp1Subject": o.get("followUp1Subject",""),
@@ -96,6 +98,8 @@ def enrich_worker(job_id, selected_names, cfg, job_emit, job_done, DATA, save_hi
                         "linkedin":         p.get("linkedin_url", ""),
                         "city":             p.get("city", ""),
                         "state":            p.get("state", ""),
+                        "country":          p.get("country", ""),
+                        "timezone":         p.get("timezone", ""),
                         "company":          co_name,
                         "tier":             co_intel.get("tier", "Cold"),
                         "companyScore":     co_intel.get("companyScore", 0),
@@ -145,7 +149,7 @@ def enrich_worker(job_id, selected_names, cfg, job_emit, job_done, DATA, save_hi
                     match = next((c for c in batch if c.get("fullName","").lower() == o.get("fullName","").lower()), None)
                     if match:
                         o.update({k: match[k] for k in [
-                            "email","all_emails","phone","linkedin","city","state",
+                            "email","all_emails","phone","linkedin","city","state","country","timezone",
                             "tier","companyScore","techStackSignals","buyingTriggers",
                             "recentNews","painPoint1","offering1","painPoint2","offering2","suggestedHook"
                         ]})
